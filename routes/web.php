@@ -18,3 +18,15 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::middleware('auth')->prefix('api')->group(function () {
+    foreach ([
+        'teachers' => \App\Http\Controllers\TeacherController::class,
+        'classrooms' => \App\Http\Controllers\ClassroomController::class,
+        'students' => \App\Http\Controllers\StudentController::class,
+    ] as $name => $controller) {
+        Route::apiResource($name, $controller)->only('index');
+        Route::apiResource($name, $controller)
+            ->only('store', 'update', 'destroy')->middleware('admin');
+    }
+});

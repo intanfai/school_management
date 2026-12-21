@@ -1,100 +1,333 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
-                </div>
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
+@php
+    $user = auth()->user();
+@endphp
+
+<style>
+    .school-navbar {
+        background: linear-gradient(110deg, #172554, #1e3a8a);
+        color: white;
+        position: relative;
+        z-index: 100;
+        box-shadow: 0 4px 18px rgba(23, 37, 84, .18);
+    }
+
+    .school-nav-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 14px 30px;
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    .school-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: white;
+    }
+
+    .school-brand-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .school-brand-logo img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+    }
+
+    .school-brand-name {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -.5px;
+        line-height: 1.3;
+        color: #fff;
+    }
+
+    .school-brand-sub {
+        font-size: 12px;
+        color: #bfdbfe;
+        margin-top: 3px;
+    }
+
+    .school-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .school-dashboard-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #e0e7ff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        transition: .2s;
+    }
+
+    .school-dashboard-link:hover {
+        background: rgba(255,255,255,.12);
+        color: white;
+    }
+
+    .school-account {
+        position: relative;
+    }
+
+    .school-account-btn {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 7px 12px;
+        background: rgba(255,255,255,.1);
+        border: 1px solid rgba(255,255,255,.22);
+        border-radius: 13px;
+        color: white;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .school-account-btn:hover {
+        background: rgba(255,255,255,.2);
+    }
+
+    .school-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #1e40af;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .school-account-info {
+        text-align: left;
+    }
+
+    .school-account-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .school-account-role {
+        font-size: 11px;
+        color: #bfdbfe;
+        text-transform: capitalize;
+    }
+
+    .school-dropdown {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 190px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 8px;
+        box-shadow: 0 12px 30px rgba(15,23,42,.18);
+        z-index: 110;
+    }
+
+    .school-dropdown a,
+    .school-dropdown button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 11px 13px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #334155;
+        text-align: left;
+        text-decoration: none;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .school-dropdown a:hover {
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .school-dropdown button {
+        color: #dc2626;
+    }
+
+    .school-dropdown button:hover {
+        background: #fef2f2;
+    }
+
+    .school-dropdown hr {
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        margin: 5px 0;
+    }
+
+    @media (max-width: 640px) {
+        .school-nav-inner {
+            padding: 12px 15px;
+        }
+
+        .school-brand-name {
+            font-size: 16px;
+        }
+
+        .school-brand-sub {
+            font-size: 10px;
+        }
+
+        .school-brand-logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .school-dashboard-link,
+        .school-account-info {
+            display: none;
+        }
+
+        .school-account-btn {
+            padding: 5px 8px;
+        }
+    }
+</style>
+
+<nav class="school-navbar" x-data="{ open: false }"
+     @keydown.escape.window="open = false">
+
+    <div class="school-nav-inner">
+
+        {{-- LOGO DAN NAMA SISTEM --}}
+        <a href="{{ route('dashboard') }}" class="school-brand">
+
+            <div class="school-brand-logo">
+                <svg width="30" height="30" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M3 21h18M5 21V8l7-5 7 5v13"/>
+                    <path d="M9 10h2m2 0h2M9 14h2m2 0h2"/>
+                    <path d="M10 21v-4h4v4"/>
+                </svg>
+            </div>
+
+            <div>
+                <div class="school-brand-name">
+                    School Management
+                </div>
+                <div class="school-brand-sub">
+                    Sistem Informasi Sekolah
                 </div>
             </div>
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+        </a>
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
+        <div class="school-nav-right">
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
+            <a href="{{ route('dashboard') }}"
+               class="school-dashboard-link">
+                <svg width="19" height="19" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="2"/>
+                    <rect x="14" y="3" width="7" height="7" rx="2"/>
+                    <rect x="3" y="14" width="7" height="7" rx="2"/>
+                    <rect x="14" y="14" width="7" height="7" rx="2"/>
+                </svg>
+                Dashboard
+            </a>
 
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+            {{-- DROPDOWN AKUN --}}
+            <div class="school-account"
+                 @click.outside="open = false">
 
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
+                <button type="button"
+                        class="school-account-btn"
+                        @click="open = !open"
+                        :aria-expanded="open">
 
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    <div class="school-avatar">
+                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                    </div>
+
+                    <div class="school-account-info">
+                        <div class="school-account-name">
+                            {{ $user->name }}
+                        </div>
+
+                        <div class="school-account-role">
+                            {{ $user->role }}
+                        </div>
+                    </div>
+
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2">
+                        <path d="m6 9 6 6 6-6"/>
                     </svg>
+
                 </button>
+
+                <div class="school-dropdown"
+                     x-show="open"
+                     style="display: none;">
+
+                    <a href="{{ route('profile.edit') }}">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                        </svg>
+                        Profile
+                    </a>
+
+                    <hr>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button type="submit">
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <path d="M9 21H5V3h4"/>
+                                <path d="M9 12h12m-5-5 5 5-5 5"/>
+                            </svg>
+                            Logout
+                        </button>
+                    </form>
+
+                </div>
+
             </div>
+
         </div>
+
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
-
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
-
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
-        </div>
-    </div>
 </nav>
