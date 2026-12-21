@@ -1,4 +1,3 @@
-
 @php
     $user = auth()->user();
 @endphp
@@ -33,20 +32,21 @@
     }
 
     .school-brand-logo {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
         border-radius: 14px;
-        background: rgba(255,255,255,.14);
+        background: white;
         border: 1px solid rgba(255,255,255,.25);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        overflow: hidden;
     }
 
     .school-brand-logo img {
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         object-fit: contain;
     }
 
@@ -120,6 +120,7 @@
         justify-content: center;
         font-size: 17px;
         font-weight: 700;
+        flex-shrink: 0;
     }
 
     .school-account-info {
@@ -166,6 +167,7 @@
         text-decoration: none;
         font-size: 14px;
         cursor: pointer;
+        box-sizing: border-box;
     }
 
     .school-dropdown a:hover {
@@ -190,6 +192,11 @@
     @media (max-width: 640px) {
         .school-nav-inner {
             padding: 12px 15px;
+            gap: 10px;
+        }
+
+        .school-brand {
+            gap: 10px;
         }
 
         .school-brand-name {
@@ -205,6 +212,11 @@
             height: 40px;
         }
 
+        .school-brand-logo img {
+            width: 34px;
+            height: 34px;
+        }
+
         .school-dashboard-link,
         .school-account-info {
             display: none;
@@ -214,31 +226,145 @@
             padding: 5px 8px;
         }
     }
+
+    /* =========================
+   MODAL KONFIRMASI
+========================= */
+
+.confirm-modal {
+    width: min(420px, calc(100% - 32px));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, .25);
+}
+
+.confirm-modal::backdrop {
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(3px);
+}
+
+.confirm-content {
+    padding: 30px;
+    text-align: center;
+}
+
+.confirm-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+}
+
+.logout-icon {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.confirm-content h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+}
+
+.confirm-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.confirm-actions form {
+    flex: 1;
+}
+
+.confirm-actions button {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.confirm-cancel {
+    flex: 1;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.confirm-cancel:hover {
+    background: #e2e8f0;
+}
+
+.confirm-primary {
+    background: #1e40af;
+    color: white;
+    border: none;
+}
+
+.confirm-primary:hover {
+    background: #1e3a8a;
+}
+
+.confirm-danger {
+    flex: 1;
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+
+.confirm-danger:hover {
+    background: #b91c1c;
+}
+
+.confirm-danger:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
 </style>
 
-<nav class="school-navbar" x-data="{ open: false }"
+<nav class="school-navbar"
+     x-data="{ open: false }"
      @keydown.escape.window="open = false">
 
     <div class="school-nav-inner">
 
         {{-- LOGO DAN NAMA SISTEM --}}
-        <a href="{{ route('dashboard') }}" class="school-brand">
+        <a href="{{ route('dashboard') }}"
+           class="school-brand">
 
             <div class="school-brand-logo">
-                <svg width="30" height="30" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor"
-                     stroke-width="1.7" stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <path d="M3 21h18M5 21V8l7-5 7 5v13"/>
-                    <path d="M9 10h2m2 0h2M9 14h2m2 0h2"/>
-                    <path d="M10 21v-4h4v4"/>
-                </svg>
+                <img src="{{ asset('images/logo-sekolah.jpg') }}"
+                     alt="Logo Sekolah">
             </div>
 
             <div>
                 <div class="school-brand-name">
                     School Management
                 </div>
+
                 <div class="school-brand-sub">
                     Sistem Informasi Sekolah
                 </div>
@@ -248,16 +374,23 @@
 
         <div class="school-nav-right">
 
+            {{-- DASHBOARD --}}
             <a href="{{ route('dashboard') }}"
                class="school-dashboard-link">
-                <svg width="19" height="19" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor"
+
+                <svg width="19" height="19"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
                      stroke-width="1.8">
+
                     <rect x="3" y="3" width="7" height="7" rx="2"/>
                     <rect x="14" y="3" width="7" height="7" rx="2"/>
                     <rect x="3" y="14" width="7" height="7" rx="2"/>
                     <rect x="14" y="14" width="7" height="7" rx="2"/>
+
                 </svg>
+
                 Dashboard
             </a>
 
@@ -275,6 +408,7 @@
                     </div>
 
                     <div class="school-account-info">
+
                         <div class="school-account-name">
                             {{ $user->name }}
                         </div>
@@ -282,12 +416,17 @@
                         <div class="school-account-role">
                             {{ $user->role }}
                         </div>
+
                     </div>
 
-                    <svg width="16" height="16" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
                          stroke-width="2">
+
                         <path d="m6 9 6 6 6-6"/>
+
                     </svg>
 
                 </button>
@@ -296,31 +435,43 @@
                      x-show="open"
                      style="display: none;">
 
+                    {{-- PROFILE --}}
                     <a href="{{ route('profile.edit') }}">
-                        <svg width="18" height="18" viewBox="0 0 24 24"
-                             fill="none" stroke="currentColor"
+
+                        <svg width="18" height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
                              stroke-width="1.8">
+
                             <circle cx="12" cy="8" r="4"/>
                             <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
                         </svg>
+
                         Profile
                     </a>
 
                     <hr>
 
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
+                    
+                    {{-- LOGOUT --}}
+                    <button type="button"
+                            @click="open = false; document.getElementById('logout-modal').showModal()">
 
-                        <button type="submit">
-                            <svg width="18" height="18" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor"
-                                 stroke-width="1.8">
-                                <path d="M9 21H5V3h4"/>
-                                <path d="M9 12h12m-5-5 5 5-5 5"/>
-                            </svg>
-                            Logout
-                        </button>
-                    </form>
+                        <svg width="18" height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
+
+                            <path d="M9 21H5V3h4"/>
+                            <path d="M9 12h12m-5-5 5 5-5 5"/>
+
+                        </svg>
+
+                        Logout
+                    </button>
 
                 </div>
 
@@ -331,3 +482,44 @@
     </div>
 
 </nav>
+
+<dialog id="logout-modal" class="confirm-modal">
+    <div class="confirm-content">
+
+        <div class="confirm-icon logout-icon">
+            <svg width="30" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+                <path d="M9 21H5V3h4"/>
+                <path d="M9 12h12m-5-5 5 5-5 5"/>
+            </svg>
+        </div>
+
+        <h2>Konfirmasi Logout</h2>
+
+        <p>
+            Apakah kamu yakin ingin keluar dari akun?
+        </p>
+
+        <div class="confirm-actions">
+
+            <button type="button"
+                    class="confirm-cancel"
+                    onclick="document.getElementById('logout-modal').close()">
+                Batal
+            </button>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <button type="submit" class="confirm-primary">
+                    Ya, Logout
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</dialog>

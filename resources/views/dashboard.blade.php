@@ -381,15 +381,423 @@
             width: 100%;
         }
     }
+
+    /* ========================================
+   DASHBOARD UI — MODERN REDESIGN
+======================================== */
+
+body .min-h-screen {
+    background: #f1f5f9;
+}
+
+#app {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1440px;
+    margin: 28px auto;
+    padding: 0 28px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+#app > nav {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 18px 14px;
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .05);
+}
+
+/* LABEL MENU */
+
+#app .menu-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    padding: 8px 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+}
+
+/* MENU BUTTON */
+
+#app > nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* MENU HOVER */
+
+#app > nav button:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+    transform: translateX(3px);
+}
+
+/* ACTIVE MENU */
+
+#app > nav button.on {
+    background: linear-gradient(
+        110deg,
+        #1e40af,
+        #2563eb
+    );
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, .22);
+}
+
+/* MENU ICON */
+
+#app .menu-icon {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* REPORT MENU */
+
+#app #report-toggle.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+#app #report-submenu {
+    margin: 3px 0 6px 22px;
+    padding-left: 12px;
+    border-left: 2px solid #bfdbfe;
+}
+
+#app #report-submenu button {
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+/* MAIN CONTENT */
+
+#app > main {
+    min-width: 0;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+}
+
+/* PAGE TITLE */
+
+#app .title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172554;
+    letter-spacing: -.8px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+}
+
+#app .page-description {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* FORM CARD */
+
+#app #form:not(:empty) {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+#app .form-title {
+    color: #1e3a8a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* INPUT */
+
+#app #form input:not([type=checkbox]),
+#app #form select,
+#app .report-filter input,
+#app .report-filter select {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 13px;
+    color: #1e293b;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#app #form input:focus,
+#app #form select:focus,
+#app .report-filter input:focus,
+#app .report-filter select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+/* ACTION BUTTON */
+
+#app #form button {
+    border-radius: 10px;
+    padding: 11px 20px;
+    transition: .2s;
+}
+
+#app #form button[type=submit] {
+    background: #2563eb;
+    color: white;
+}
+
+#app #form button[type=submit]:hover {
+    background: #1d4ed8;
+}
+
+/* TABLE CARD */
+
+#app .table-wrapper {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .03);
+}
+
+/* TABLE HEADER */
+
+#app #content th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 15px 18px;
+    border-bottom: 1px solid #dbeafe;
+}
+
+/* TABLE BODY */
+
+#app #content td {
+    padding: 14px 18px;
+    color: #334155;
+    font-size: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#app #content tbody tr {
+    transition: background .15s;
+}
+
+#app #content tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* EDIT BUTTON */
+
+#app #content button[data-edit] {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 8px;
+}
+
+#app #content button[data-edit]:hover {
+    background: #bfdbfe;
+}
+
+/* DELETE BUTTON */
+
+#app #content button[data-del] {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 8px;
+}
+
+#app #content button[data-del]:hover {
+    background: #fecaca;
+}
+
+/* REPORT FILTER */
+
+#app .report-filter {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+/* PAGINATION */
+
+#app .report-pagination {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+#app button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    #app {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 0 18px;
+        margin: 20px auto;
+    }
+
+    #app > nav {
+        position: static;
+        padding: 14px;
+    }
+
+    #app > main {
+        padding: 22px;
+    }
+
+    #app > nav button:hover {
+        transform: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #app {
+        padding: 0 12px;
+        margin: 14px auto;
+        gap: 14px;
+    }
+
+    #app > nav,
+    #app > main {
+        border-radius: 14px;
+        padding: 14px;
+    }
+
+    #app .title {
+        font-size: 23px;
+    }
+
+    #app .page-description {
+        font-size: 13px;
+    }
+
+    #app #form:not(:empty) {
+        padding: 14px;
+        grid-template-columns: 1fr;
+    }
+
+    #app .report-filter {
+        flex-direction: column;
+    }
+
+    #app .report-filter input,
+    #app .report-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #app .report-pagination {
+        justify-content: center;
+    }
+}
+
+/* SIDEBAR HEADER */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 8px 18px;
+}
+
+.sidebar-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    border-radius: 12px;
+}
+
+.sidebar-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+}
+
+.sidebar-subtitle {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
 </style>
 
-<div id="app"
-     data-admin="{{ auth()->user()->role === 'admin' ? 1 : 0 }}">
+<div id="app" data-admin="{{ auth()->user()->role === 'admin' ? 'true' : 'false' }}">
 
     {{-- SIDEBAR --}}
-    <nav>
-        <div class="menu-label">MENU UTAMA</div>
+    <nav class="dashboard-sidebar">
 
+    <div class="sidebar-header">
+        <div class="sidebar-icon">
+            <svg class="menu-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="2"/>
+            </svg>
+        </div>
+
+        <div>
+            <div class="sidebar-title">Dashboard</div>
+            <div class="sidebar-subtitle">School Management</div>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+@if(auth()->user()->role === 'admin')
         <button type="button" data-tab="teachers">
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <circle cx="12" cy="7" r="4"/>
@@ -436,6 +844,21 @@
                 Laporan Wali Kelas
             </button>
         </div>
+        @else
+
+    <button type="button" data-tab="my_classes">
+        Kelas Saya
+    </button>
+
+    <button type="button" data-tab="my_students">
+        Data Siswa
+    </button>
+
+    <button type="button" data-tab="my_reports">
+        Laporan
+    </button>
+
+@endif
     </nav>
 
     {{-- MAIN CONTENT --}}
@@ -454,583 +877,10 @@
     </main>
 </div>
 
-@verbatim
-<script>
-const $ = s => document.querySelector(s);
+@if(auth()->user()->role === 'admin')
+    @include('dashboard.scripts.dashboard-js')
+@else
+    @include('dashboard.scripts.teacher-js')
+@endif
 
-const admin = $('#app').dataset.admin === '1';
-
-const esc = v => String(v ?? '-').replace(
-    /[&<>"']/g,
-    c => `&#${c.charCodeAt(0)};`
-);
-
-let db = {
-    teachers: [],
-    classrooms: [],
-    students: []
-};
-
-let tab = 'teachers';
-let editId = null;
-
-const titles = {
-    teachers: 'Manajemen Guru',
-    classrooms: 'Manajemen Kelas',
-    students: 'Manajemen Siswa',
-    report_students: 'Laporan Siswa',
-    report_teachers: 'Laporan Guru',
-    report_homeroom: 'Laporan Wali Kelas'
-};
-
-const reportTabs = [
-    'report_students',
-    'report_teachers',
-    'report_homeroom'
-];
-
-async function api(url, method = 'GET', body) {
-    const res = await fetch('/api/' + url, {
-        method,
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN':
-                $('meta[name="csrf-token"]')?.content ?? ''
-        },
-        body: body ? JSON.stringify(body) : undefined
-    });
-
-    const data = res.status === 204
-        ? null
-        : await res.json();
-
-    if (!res.ok) {
-        throw new Error(
-            data?.errors
-                ? Object.values(data.errors).flat().join(' ')
-                : data?.message || 'Terjadi kesalahan.'
-        );
-    }
-
-    return data;
-}
-
-const opts = list => list.map(x => [x.id, x.name]);
-
-const config = {
-    teachers: {
-        fields: () => [
-            ['nip', 'NIP'],
-            ['name', 'Nama'],
-            ['subject', 'Mata pelajaran']
-        ],
-        cols: {
-            NIP: x => x.nip,
-            Nama: x => x.name,
-            Mapel: x => x.subject
-        }
-    },
-
-    classrooms: {
-        fields: () => [
-            ['name', 'Nama kelas'],
-            [
-                'homeroom_teacher_id',
-                'Wali kelas',
-                opts(db.teachers)
-            ],
-            [
-                'teacher_ids',
-                'Guru pengajar',
-                opts(db.teachers),
-                true
-            ]
-        ],
-        cols: {
-            Kelas: x => x.name,
-            'Wali kelas': x => x.homeroom?.name,
-            Pengajar: x =>
-                (x.teachers ?? []).map(t => t.name).join(', '),
-            'Jumlah siswa': x =>
-                (x.students ?? []).filter(s => s.is_active).length
-        }
-    },
-
-    students: {
-        fields: () => [
-            ['nis', 'NIS'],
-            ['name', 'Nama'],
-            ['classroom_id', 'Kelas', opts(db.classrooms)],
-            [
-                'is_active',
-                'Status',
-                [[1, 'Aktif'], [0, 'Nonaktif']]
-            ]
-        ],
-        cols: {
-            NIS: x => x.nis,
-            Nama: x => x.name,
-            Kelas: x => x.classroom?.name,
-            Status: x => x.is_active ? 'Aktif' : 'Nonaktif'
-        }
-    }
-};
-
-function field([key, label, options, multi]) {
-    if (multi) {
-        return `
-            <fieldset>
-                <legend>${label}</legend>
-                ${options.map(([v, t]) => `
-                    <label class="chip">
-                        <input type="checkbox"
-                               name="${key}" value="${v}">
-                        ${esc(t)}
-                    </label>
-                `).join('')}
-            </fieldset>
-        `;
-    }
-
-    if (!options) {
-        return `
-            <label>
-                ${label}
-                <input name="${key}" type="text">
-            </label>
-        `;
-    }
-
-    const first = key === 'is_active'
-        ? ''
-        : `<option value="">Pilih ${label}</option>`;
-
-    return `
-        <label>
-            ${label}
-            <select name="${key}">
-                ${first}
-                ${options.map(([v, t]) => `
-                    <option value="${v}">${esc(t)}</option>
-                `).join('')}
-            </select>
-        </label>
-    `;
-}
-
-function table(heads, rows) {
-    return `
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        ${heads.map(h => `<th>${h}</th>`).join('')}
-                    </tr>
-                </thead>
-                <tbody>
-                    ${rows || `
-                        <tr>
-                            <td colspan="${heads.length}">
-                                Belum ada data
-                            </td>
-                        </tr>
-                    `}
-                </tbody>
-            </table>
-        </div>
-    `;
-}
-
-/* =========================
-   LAPORAN
-========================= */
-
-function renderReport() {
-    let heads = [];
-    let rows = [];
-
-    if (tab === 'report_students') {
-        heads = ['Kelas', 'NIS', 'Nama Siswa'];
-
-        rows = db.classrooms.flatMap(c =>
-            (c.students ?? [])
-                .filter(s => s.is_active)
-                .map(s => [
-                    c.name,
-                    s.nis,
-                    s.name
-                ])
-        );
-    }
-
-    if (tab === 'report_teachers') {
-        heads = ['Kelas', 'NIP', 'Nama Guru', 'Mapel'];
-
-        rows = db.classrooms.flatMap(c =>
-            (c.teachers ?? []).map(t => [
-                c.name,
-                t.nip,
-                t.name,
-                t.subject
-            ])
-        );
-    }
-
-    if (tab === 'report_homeroom') {
-        heads = ['Kelas', 'Wali Kelas', 'NIS', 'Siswa'];
-
-        rows = db.classrooms.flatMap(c =>
-            (c.students ?? [])
-                .filter(s => s.is_active)
-                .map(s => [
-                    c.name,
-                    c.homeroom?.name,
-                    s.nis,
-                    s.name
-                ])
-        );
-    }
-
-    $('#content').innerHTML = `
-        <div class="report-filter">
-            <input type="search"
-                   id="report-search"
-                   placeholder="Cari nama, NIS, atau NIP...">
-
-            <select id="report-class">
-                <option value="">Semua kelas</option>
-
-                ${db.classrooms.map(c => `
-                    <option value="${esc(c.name)}">
-                        ${esc(c.name)}
-                    </option>
-                `).join('')}
-            </select>
-        </div>
-
-        <div id="report-table"></div>
-
-        <div class="report-pagination">
-            <button type="button" id="prev-page">
-                ← Sebelumnya
-            </button>
-
-            <span id="page-info"></span>
-
-            <button type="button" id="next-page">
-                Selanjutnya →
-            </button>
-        </div>
-    `;
-
-    let page = 1;
-    const perPage = 10;
-
-    function updateTable() {
-        const search = $('#report-search')
-            .value.toLowerCase().trim();
-
-        const classroom = $('#report-class').value;
-
-        const filtered = rows.filter(row =>
-            (!classroom || row[0] === classroom) &&
-            row.some(v =>
-                String(v ?? '')
-                    .toLowerCase()
-                    .includes(search)
-            )
-        );
-
-        const totalPages = Math.max(
-            1,
-            Math.ceil(filtered.length / perPage)
-        );
-
-        page = Math.min(page, totalPages);
-
-        const start = (page - 1) * perPage;
-        const visible = filtered.slice(start, start + perPage);
-
-        $('#report-table').innerHTML = table(
-            heads,
-            visible.map(row => `
-                <tr>
-                    ${row.map(v => `
-                        <td>${esc(v)}</td>
-                    `).join('')}
-                </tr>
-            `).join('')
-        );
-
-        $('#page-info').textContent =
-            `Halaman ${page} dari ${totalPages} · ${filtered.length} data`;
-
-        $('#prev-page').disabled = page === 1;
-        $('#next-page').disabled = page === totalPages;
-    }
-
-    $('#report-search').oninput = () => {
-        page = 1;
-        updateTable();
-    };
-
-    $('#report-class').onchange = () => {
-        page = 1;
-        updateTable();
-    };
-
-    $('#prev-page').onclick = () => {
-        if (page > 1) page--;
-        updateTable();
-    };
-
-    $('#next-page').onclick = () => {
-        page++;
-        updateTable();
-    };
-
-    updateTable();
-}
-
-/* =========================
-   RENDER HALAMAN
-========================= */
-
-function render() {
-    editId = null;
-
-    $('.title').textContent = titles[tab];
-
-    document.querySelectorAll('[data-tab]').forEach(b => {
-        b.classList.toggle('on', b.dataset.tab === tab);
-    });
-
-    const isReport = reportTabs.includes(tab);
-
-    $('#report-toggle').classList.toggle('active', isReport);
-
-    if (isReport) {
-        $('#report-submenu').hidden = false;
-        $('#report-toggle').setAttribute('aria-expanded', 'true');
-
-        $('#form').innerHTML = '';
-        renderReport();
-        return;
-    }
-
-    const c = config[tab];
-
-    const names = {
-        teachers: 'Guru',
-        classrooms: 'Kelas',
-        students: 'Siswa'
-    };
-
-    $('#form').innerHTML = c && admin
-        ? `
-            <div class="form-title">
-                Tambah Data ${names[tab]}
-            </div>
-
-            ${c.fields().map(field).join('')}
-
-            <div class="actions">
-                <button type="submit">Simpan Data</button>
-                <button type="reset">Batal</button>
-            </div>
-        `
-        : '';
-
-    const heads = [
-        ...Object.keys(c.cols),
-        ...(admin ? ['Aksi'] : [])
-    ];
-
-    const rows = db[tab].map(x => `
-        <tr>
-            ${Object.values(c.cols).map(f => `
-                <td>${esc(f(x))}</td>
-            `).join('')}
-
-            ${admin ? `
-                <td>
-                    <button type="button"
-                            data-edit="${x.id}">
-                        Edit
-                    </button>
-
-                    <button type="button"
-                            data-del="${x.id}">
-                        Hapus
-                    </button>
-                </td>
-            ` : ''}
-        </tr>
-    `).join('');
-
-    $('#content').innerHTML = table(heads, rows);
-}
-
-/* =========================
-   LOAD DATA
-========================= */
-
-async function load() {
-    const [teachers, classrooms, students] =
-        await Promise.all([
-            api('teachers'),
-            api('classrooms'),
-            api('students')
-        ]);
-
-    db = { teachers, classrooms, students };
-
-    render();
-}
-
-/* =========================
-   SIMPAN DAN UPDATE
-========================= */
-
-$('#form').onsubmit = async e => {
-    e.preventDefault();
-
-    const body = {};
-
-    [...e.target.elements]
-        .filter(el => el.name)
-        .forEach(el => {
-            if (el.type === 'checkbox') {
-                body[el.name] ??= [];
-
-                if (el.checked) {
-                    body[el.name].push(el.value);
-                }
-            } else {
-                body[el.name] = el.value;
-            }
-        });
-
-    try {
-        await api(
-            editId ? `${tab}/${editId}` : tab,
-            editId ? 'PUT' : 'POST',
-            body
-        );
-
-        $('#msg').textContent = '';
-
-        await load();
-
-    } catch (err) {
-        $('#msg').textContent = err.message;
-    }
-};
-
-$('#form').onreset = () => {
-    editId = null;
-    $('#msg').textContent = '';
-
-    const heading = $('#form .form-title');
-    const submit = $('#form button[type="submit"]');
-
-    if (heading) {
-        const names = {
-            teachers: 'Guru',
-            classrooms: 'Kelas',
-            students: 'Siswa'
-        };
-
-        heading.textContent = `Tambah Data ${names[tab]}`;
-    }
-
-    if (submit) submit.textContent = 'Simpan Data';
-};
-
-/* =========================
-   TOGGLE LAPORAN
-========================= */
-
-$('#report-toggle').onclick = () => {
-    const submenu = $('#report-submenu');
-    const toggle = $('#report-toggle');
-
-    submenu.hidden = !submenu.hidden;
-
-    toggle.setAttribute(
-        'aria-expanded',
-        String(!submenu.hidden)
-    );
-};
-
-/* =========================
-   NAVIGASI, EDIT, DELETE
-========================= */
-
-$('#app').onclick = async e => {
-    const button = e.target.closest('button');
-
-    if (!button) return;
-
-    const { tab: t, edit, del } = button.dataset;
-
-    if (t) {
-        tab = t;
-        $('#msg').textContent = '';
-        render();
-        return;
-    }
-
-    if (edit && admin) {
-        const x = db[tab].find(i => i.id == edit);
-
-        if (!x) return;
-
-        editId = edit;
-
-        const heading = $('#form .form-title');
-        const submit = $('#form button[type="submit"]');
-
-        if (heading) heading.textContent = 'Edit Data';
-        if (submit) submit.textContent = 'Update Data';
-
-        [...$('#form').elements]
-            .filter(el => el.name)
-            .forEach(el => {
-                if (el.type === 'checkbox') {
-                    el.checked = (x.teachers ?? [])
-                        .some(t => t.id == el.value);
-                } else {
-                    el.value = el.name === 'is_active'
-                        ? Number(x.is_active)
-                        : x[el.name] ?? '';
-                }
-            });
-
-        $('#form').scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    }
-
-    if (del && admin && confirm('Yakin ingin menghapus data ini?')) {
-        try {
-            await api(`${tab}/${del}`, 'DELETE');
-
-            $('#msg').textContent = '';
-
-            await load();
-
-        } catch (err) {
-            $('#msg').textContent = err.message;
-        }
-    }
-};
-
-load().catch(err => {
-    $('#msg').textContent = err.message;
-});
-</script>
-@endverbatim
 </x-app-layout>

@@ -6,6 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Teacher extends Model
 {
-    protected $fillable = ['nip', 'name', 'subject'];
-    public function classrooms() { return $this->belongsToMany(Classroom::class); }
+    protected $fillable = [
+        'user_id',
+        'nip',
+        'name',
+        'subject',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function classrooms()
+    {
+        return $this->belongsToMany(Classroom::class);
+    }
 }

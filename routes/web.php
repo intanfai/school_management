@@ -8,8 +8,8 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    return view('dashboard.index');
+})->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -29,4 +29,12 @@ Route::middleware('auth')->prefix('api')->group(function () {
         Route::apiResource($name, $controller)
             ->only('store', 'update', 'destroy')->middleware('admin');
     }
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/api/guru-accounts', function () {
+        return \App\Models\User::where('role', 'guru')
+            ->orderBy('name')
+            ->get(['id', 'name', 'email']);
+    });
 });
