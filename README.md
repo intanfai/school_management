@@ -65,6 +65,11 @@ resources/
 routes/
 └── web.php
 ```
+## Demo Video
+
+Video demonstrasi aplikasi School Management System yang mencakup fitur autentikasi, pengelolaan data, laporan, dan pembagian hak akses Admin serta Guru.
+
+[Watch Demo Video](LINK_GOOGLE_DRIVE)
 
 ## Installation
 
